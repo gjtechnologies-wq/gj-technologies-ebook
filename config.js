@@ -3,16 +3,16 @@ window.GJ_CONFIG = {
   metaPixelId: "", // public numeric Meta Pixel ID; leave blank to disable
   supportEmail: "", // merchant support contact
   checkoutLinks: {
-    "v1-essential": "",
-    "v1-complete": "",
-    "v2-essential": "",
-    "v2-complete": "",
-    "v3-essential": "",
-    "v3-complete": "",
-    "v4-essential": "",
-    "v4-complete": "",
-    "bundle-essential": "",
-    "bundle-complete": "",
+    "v1-essential": "https://superprofile.bio/vp/frontend-technical-essential",
+    "v1-complete": "https://superprofile.bio/vp/frontend-technical-complete",
+    "v2-essential": "https://superprofile.bio/vp/system-design-essential",
+    "v2-complete": "https://superprofile.bio/vp/system-design-complete",
+    "v3-essential": "https://superprofile.bio/vp/frontend-dsa-essential",
+    "v3-complete": "https://superprofile.bio/vp/frontend-dsa-complete",
+    "v4-essential": "https://superprofile.bio/vp/react-typescript-essential",
+    "v4-complete": "https://superprofile.bio/vp/react-typescript-complete",
+    "bundle-essential": "https://superprofile.bio/vp/frontend-essential-bundle",
+    "bundle-complete": "https://superprofile.bio/vp/frontend-complete-bundle",
   },
   prices: {
     "v1-essential": 99,

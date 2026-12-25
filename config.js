@@ -1,6 +1,6 @@
 // Edit this file before launch. Never put secret credentials here.
 window.GJ_CONFIG = {
-  metaPixelId: "", // public numeric Meta Pixel ID; leave blank to disable
+  metaPixelId: "1199388155981590", // public numeric Meta Pixel ID; leave blank to disable
   supportEmail: "", // merchant support contact
   checkoutLinks: {
     "v1-essential": "https://superprofile.bio/vp/frontend-technical-essential",

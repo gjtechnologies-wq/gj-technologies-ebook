@@ -218,8 +218,12 @@
     .map(
       (b) =>
         '<article class="bundle-card ' +
-        (b.edition === "c" ? "featured" : "") +
-        '"><p class="bundle-tag">' +
+        (b.edition === "e" ? "featured" : "") +
+        '">' +
+        (b.edition === "e"
+          ? '<span class="bundle-badge">Recommended for Quick Revision</span>'
+          : "") +
+        '<p class="bundle-tag">' +
         (b.edition === "c" ? "COMPLETE COLLECTION" : "ESSENTIAL COLLECTION") +
         "</p><h3>" +
         b.title +
@@ -236,7 +240,7 @@
         " PDFs</li><li>" +
         b.count +
         ' total questions &amp; problems</li><li>Technical, design, DSA, React &amp; TypeScript</li></ul><button class="btn ' +
-        (b.edition === "c" ? "primary" : "light") +
+        (b.edition === "e" ? "primary" : "light") +
         '" data-item="' +
         b.id +
         '">View bundle</button></article>',

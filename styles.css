@@ -220,12 +220,29 @@ h1 em {
   font-style: normal;
   color: var(--lime);
 }
+.hero-subjects {
+  margin-top: 23px;
+  font-size: 20px;
+  font-weight: 650;
+  color: #fff;
+}
 .hero-lead {
   color: #cbdfd2;
   max-width: 570px;
   font-size: 18px;
-  margin-top: 23px;
+  margin-top: 10px;
   line-height: 1.65;
+}
+.hero-price {
+  margin-top: 24px;
+  color: var(--lime);
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 750;
+  line-height: 1.4;
+}
+.hero-price strong {
+  font-size: 1.35em;
+  font-weight: 800;
 }
 .actions {
   display: flex;
@@ -1171,6 +1188,15 @@ td .text-button {
   letter-spacing: 0.1em;
   color: #50764b;
 }
+.bundle-badge {
+  align-self: flex-start;
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+}
 .bundle-card h3 {
   font-size: 29px;
 }
@@ -1504,7 +1530,7 @@ dialog h3 {
   }
   .hero-lead {
     font-size: 16px;
-    margin-top: 18px;
+    margin-top: 10px;
   }
   .actions {
     margin: 24px 0 17px;

@@ -49,12 +49,12 @@
         symbol: "▤",
         sample: "Ticket and seat booking platform",
         answer:
-          "Users browser shows, choose seats, reserve them and pay. Two people must never receive a confirmed booking for the same seat.",
+          "Users browse shows, choose seats, reserve them and pay. Two people must never receive a confirmed booking for the same seat.",
         clarify:
           "Ask whether seats are numbered, how long holds last, and if multiple buyers select simultaneously. Assume numbered seating, a five-minute server-controlled hold, and checkout with a third-party payment provider.",
         recall:
           "Separate by feature; share stable contracts; measure loading cost.",
-        source: "Complete Edition · pages 50–51",
+        source: "Complete Edition · pages 50–52",
         visual: "architecture",
       },
       {
@@ -538,31 +538,62 @@
         return '<div class="diagram-label">FROM JSX TO DOM</div><div class="react-flow"><span>&lt;Gate n={4} /&gt;</span><span>React element</span><span>Render result</span><span>Commit to browser</span></div>';
     }
   }
+  const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[char]);
+  const firstLabels = {
+    v1: "JavaScript execution", v2: "Seat booking platform",
+    v3: "BFS & DFS traversal", v4: "Reconciliation & keys",
+  };
+  const selectedSamples = new Map();
   let active = products[0].id;
-  function showSample(id, focus = false) {
+  function sampleVisual(sample) {
+    if (sample.code) {
+      return '<div class="diagram-label">' + escapeHTML(sample.language || "JavaScript") +
+        '</div><pre class="sample-code"><code>' + escapeHTML(sample.code) + '</code></pre>' +
+        (sample.note ? '<p class="diagram-note">' + escapeHTML(sample.note) + '</p>' : '');
+    }
+    if (sample.steps) {
+      return '<div class="diagram-label">' + escapeHTML(sample.diagram) +
+        '</div><ol class="sample-steps">' + sample.steps.map((step) =>
+          '<li>' + escapeHTML(step) + '</li>').join('') + '</ol>' +
+        (sample.note ? '<p class="diagram-note">' + escapeHTML(sample.note) + '</p>' : '');
+    }
+    return visual(sample);
+  }
+  function showSample(id, focus = false, index = selectedSamples.get(id) || 0) {
     const p = products.find((x) => x.id === id);
     if (!p) return;
+    const samples = [{ ...p, label: firstLabels[id] }, ...(window.GJ_SAMPLES[id] || [])];
+    if (!Number.isInteger(index) || index < 0 || index >= samples.length) return;
+    const sample = samples[index];
     active = id;
+    selectedSamples.set(id, index);
     tabs.querySelectorAll("[role=tab]").forEach((t) => {
       const selected = t.dataset.tab === id;
       t.setAttribute("aria-selected", String(selected));
       t.tabIndex = selected ? 0 : -1;
     });
     $("#sample").setAttribute("aria-labelledby", "tab-" + id);
-    $("#sample").innerHTML =
-      '<div class="sample-text"><div class="sample-meta"><span class="priority p0">P0 Core</span><span>' +
-      p.source +
-      "</span></div><h3>" +
-      p.sample +
-      "</h3><p>" +
-      p.answer +
-      '</p><div class="recall"><strong>Quick recall</strong><p>' +
-      (p.clarify || p.recall) +
-      '</p></div><button class="text-button" data-item="' +
-      idOf(p, "c") +
+    $("#sample-progress").textContent = p.title + " · Sample " + (index + 1) + " of " + samples.length;
+    $(".sample-options").innerHTML = samples.map((entry, i) =>
+      '<button id="example-' + i + '" data-example="' + i +
+      '" aria-controls="sample-content" aria-pressed="' + (i === index) +
+      '"><span>' + String(i + 1).padStart(2, '0') + '</span>' + escapeHTML(entry.label) + '</button>'
+    ).join('');
+    const priority = sample.priority || "p0";
+    $("#sample-content").innerHTML =
+      '<div class="sample-text"><div class="sample-meta"><span class="priority ' + priority + '">' +
+      (priority === "p1" ? "P1 Important" : "P0 Core") + '</span><span>' +
+      escapeHTML(sample.source) + '</span></div><h3>' + escapeHTML(sample.sample) +
+      '</h3><p>' + escapeHTML(sample.answer) + '</p>' +
+      (sample.result ? '<details class="sample-answer"><summary>Reveal answer</summary><strong>' +
+        escapeHTML(sample.result) + '</strong><p>' + escapeHTML(sample.explanation) + '</p></details>' :
+        '<div class="recall"><strong>' + (sample.clarify ? 'Clarify the problem first' : 'Quick recall') +
+        '</strong><p>' + escapeHTML(sample.clarify || sample.recall) + '</p></div>') +
+      '<button class="text-button" data-item="' + idOf(p, "c") +
       '">Explore this Complete edition</button></div><div class="sample-visual">' +
-      visual(p) +
-      "</div>";
+      sampleVisual(sample) + '</div>';
     if (focus) $("#sample").focus();
   }
   showSample(active);
@@ -736,6 +767,11 @@
     if (b.dataset.item) itemDialog(b.dataset.item);
     else if (b.dataset.buy) buy(b.dataset.buy);
     else if (b.dataset.tab) showSample(b.dataset.tab);
+    else if (b.dataset.example !== undefined) {
+      const index = Number(b.dataset.example);
+      showSample(active, false, index);
+      $("#example-" + index).focus({ preventScroll: true });
+    }
     else if (b.dataset.sample) {
       showSample(b.dataset.sample);
       $("#inside").scrollIntoView({
